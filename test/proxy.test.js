@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { RemoteMcpClient } from '../lib/remote.js';
 import {
   baseEnv,
   connectClient,
@@ -264,6 +265,57 @@ test('unreachable deployment reports network guidance and never leaks the token'
     );
   } finally {
     // nothing to clean up beyond the closed temporary server
+  }
+});
+
+test('timeout also covers a stalled response body', async () => {
+  const mock = await startMockRemote({ mode: 'json', timeoutDelayMs: 400 });
+  try {
+    const ctx = await connectClient(
+      baseEnv({
+        DRAFTENDER_URL: mock.origin,
+        DRAFTENDER_ACCESS: 'acc-slow-body',
+        DRAFTENDER_TIMEOUT_MS: '100',
+      }),
+    );
+    try {
+      await assert.rejects(ctx.client.listTools(), (error) => {
+        assert.match(error.message, /超时/);
+        assert.match(error.message, /100ms/);
+        assert.match(error.message, /DRAFTENDER_TIMEOUT_MS/);
+        assert.match(error.message, /timed out/);
+        return true;
+      });
+    } finally {
+      await ctx.close();
+    }
+  } finally {
+    await mock.close();
+  }
+});
+
+test('failed initialized notification leaves the client clean for a retry', async () => {
+  const mock = await startMockRemote({ mode: 'json' });
+  try {
+    const remote = new RemoteMcpClient({
+      url: `${mock.origin}/api/workspaces/ws/tender/mcp/acc-init-notify-fail`,
+      token: TEST_TOKEN,
+      timeoutMs: 2000,
+    });
+    await assert.rejects(remote.initialize(), (error) => {
+      assert.match(error.message, /HTTP 500/);
+      return true;
+    });
+    assert.equal(remote.initResult, null);
+    const result = await remote.initialize();
+    assert.equal(result.serverInfo.name, 'draftender-remote-test');
+    assert.equal(mock.state.initialized, true);
+    assert.equal(mock.state.failedInitNotifications, 1);
+    const initRequests = mock.state.requests.filter((request) => request.method === 'initialize');
+    assert.equal(initRequests.length, 2);
+    assert.equal(initRequests[1].headers['mcp-session-id'], null);
+  } finally {
+    await mock.close();
   }
 });
 

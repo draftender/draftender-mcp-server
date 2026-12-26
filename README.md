@@ -207,5 +207,5 @@ Draftender 的 AI 接入端点原生支持 **Streamable HTTP**；客户端本身
 | [draftender.com](https://draftender.com/) | 了解 Draftender 与购买 / 部署咨询 |
 
 <p align="center">
-  <sub>MIT License © Draftender · <a href="https://draftender.com/">draftender.com</a></sub>
+  <sub><a href="./LICENSE">MIT License</a> © Draftender · <a href="https://draftender.com/">draftender.com</a></sub>
 </p>

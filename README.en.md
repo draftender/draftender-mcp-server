@@ -207,5 +207,5 @@ The remote endpoint supports Streamable HTTP only; legacy `GET /sse` is not avai
 | [draftender.com](https://draftender.com/) | Learn about Draftender and purchase/deployment contact |
 
 <p align="center">
-  <sub>MIT License © Draftender · <a href="https://draftender.com/">draftender.com</a></sub>
+  <sub><a href="./LICENSE">MIT License</a> © Draftender · <a href="https://draftender.com/">draftender.com</a></sub>
 </p>

@@ -60,6 +60,7 @@ export async function startMockRemote({
   const state = {
     requests: [],
     initialized: false,
+    failedInitNotifications: 0,
     callCount: 0,
     mode,
   };
@@ -136,6 +137,11 @@ export async function startMockRemote({
           sendJson(400, { error: 'bad_request', message: 'missing session id' });
           return;
         }
+        if (access === 'acc-init-notify-fail' && state.failedInitNotifications === 0) {
+          state.failedInitNotifications += 1;
+          sendJson(500, { error: 'internal', message: 'temporary failure' });
+          return;
+        }
         state.initialized = true;
         res.writeHead(202);
         res.end();
@@ -175,6 +181,19 @@ export async function startMockRemote({
         const timer = setTimeout(() => {
           timers.delete(timer);
           sendJson(200, { jsonrpc: '2.0', id: body?.id ?? null, result: {} });
+        }, timeoutDelayMs);
+        timers.add(timer);
+        return;
+      }
+      if (access === 'acc-slow-body') {
+        if (res.writableEnded || res.destroyed) return;
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.write(`{"jsonrpc":"2.0","id":${JSON.stringify(body?.id ?? null)},`);
+        const timer = setTimeout(() => {
+          timers.delete(timer);
+          if (!res.writableEnded && !res.destroyed) {
+            res.end('"result":{"tools":[]}}');
+          }
         }, timeoutDelayMs);
         timers.add(timer);
         return;

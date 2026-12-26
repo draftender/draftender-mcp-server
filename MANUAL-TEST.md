@@ -16,7 +16,7 @@ npm install
 npm test
 ```
 
-预期：38 项测试全部通过（config、catalog、catalog mode、proxy mode、docs、stdio 冒烟）。
+预期：40 项测试全部通过（config、catalog、catalog mode、proxy mode、docs、stdio 冒烟）。
 
 ## 2. 检查打包内容
 

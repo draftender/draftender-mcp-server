@@ -32,7 +32,7 @@ npm whoami
 
 检查清单：
 
-- [ ] `npm test` 全部通过（当前 38 项测试）
+- [ ] `npm test` 全部通过（当前 40 项测试）
 - [ ] `npm pack --dry-run` 只包含：`index.js`、`lib/`、`catalog.json`、`docs/assets/`（README 视觉图）、`README.md`、`README.en.md`、`TOOLS.md`、`LICENSE`、`CHANGELOG.md`、`mcp-config-example.json`、`package.json`
 - [ ] 仓库内没有任何真实令牌、内部资料、内部代号或内部路径
 - [ ] `package.json` 的 `version`、`description`、`repository`、`homepage`、`bugs` 正确
