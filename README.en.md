@@ -33,13 +33,11 @@
 
 ## Three products · 29 tools
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%"><img src="docs/assets/card-tender-en.svg" alt="Tender · 13 tools" width="260"></td>
-    <td align="center" valign="top" width="33%"><img src="docs/assets/card-dam-en.svg" alt="DAM · 9 tools" width="260"></td>
-    <td align="center" valign="top" width="33%"><img src="docs/assets/card-kb-en.svg" alt="Knowledge Base · 7 tools" width="260"></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/assets/card-tender-en.svg" alt="Tender · 13 tools" width="31%">
+  <img src="docs/assets/card-dam-en.svg" alt="DAM · 9 tools" width="31%">
+  <img src="docs/assets/card-kb-en.svg" alt="Knowledge Base · 7 tools" width="31%">
+</p>
 
 - **Tender `tender`**: read all seven stages — tasks and overviews, tender documents, requirement analysis, response outline, sections, internal review, background jobs. Six proposal-style write tools only create drafts, proposals or background jobs; no confirm, export or delete.
 - **DAM `dam`**: files and folders, content and recognition results, read-only Excel sheets, recognition jobs, proofreading and pages, recycle bin, recent activity, upload sessions (duplicate check, session creation, link existing content).

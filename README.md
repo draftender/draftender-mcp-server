@@ -33,13 +33,11 @@
 
 ## 三个产品 · 29 个工具
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%"><img src="docs/assets/card-tender.svg" alt="智慧标书 · 13 个工具" width="260"></td>
-    <td align="center" valign="top" width="33%"><img src="docs/assets/card-dam.svg" alt="资料库 · 9 个工具" width="260"></td>
-    <td align="center" valign="top" width="33%"><img src="docs/assets/card-kb.svg" alt="知识库 · 7 个工具" width="260"></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/assets/card-tender.svg" alt="智慧标书 · 13 个工具" width="31%">
+  <img src="docs/assets/card-dam.svg" alt="资料库 · 9 个工具" width="31%">
+  <img src="docs/assets/card-kb.svg" alt="知识库 · 7 个工具" width="31%">
+</p>
 
 - **智慧标书 `tender`**：读七阶段——任务与概览、招标文件、招标解读、响应大纲、正文章节、内部评审、后台任务；6 个提案式写入工具只产生草稿、建议或后台任务，不确认、不导出、不删除。
 - **资料库 `dam`**：文件与目录、内容整稿与识别结果、只读 Excel 表格、识别任务、校对与页稿、回收站、最近动态、上传会话（查重、建会话、链接已有内容）。
