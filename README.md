@@ -59,12 +59,12 @@
 
 ### 3. 配置 MCP 客户端
 
-| 环境变量 | 必填 | 说明 |
-|---|---|---|
-| `DRAFTENDER_MCP_URL` | 二选一 | 完整接入地址，优先级最高 |
-| `DRAFTENDER_URL` + `DRAFTENDER_WORKSPACE` + `DRAFTENDER_PRODUCT` + `DRAFTENDER_ACCESS` | 二选一 | 拼出 `<DRAFTENDER_URL>/api/workspaces/<WORKSPACE>/<PRODUCT>/mcp/<ACCESS>` |
-| `DRAFTENDER_TOKEN` | 代理模式必填 | 个人 API 令牌，以 `Authorization: Bearer <令牌>` 发送到你的部署 |
-| `DRAFTENDER_TIMEOUT_MS` | 可选 | 单次远端请求超时，默认 `120000` 毫秒；长任务用 `tender_jobs` 等轮询 |
+| 环境变量 | 说明 |
+|---|---|
+| `DRAFTENDER_MCP_URL` | 完整接入地址，优先级最高；与下方组合变量二选一 |
+| `DRAFTENDER_URL` + `DRAFTENDER_WORKSPACE` + `DRAFTENDER_PRODUCT` + `DRAFTENDER_ACCESS` | 二选一组合：拼出 `<DRAFTENDER_URL>/api/workspaces/<WORKSPACE>/<PRODUCT>/mcp/<ACCESS>` |
+| `DRAFTENDER_TOKEN` | 代理模式必填：个人 API 令牌，以 `Authorization: Bearer <令牌>` 发送到你的部署 |
+| `DRAFTENDER_TIMEOUT_MS` | 可选：单次远端请求超时，默认 `120000` 毫秒；长任务用 `tender_jobs` 等轮询 |
 
 <details open>
 <summary><b>Cursor</b> · <code>~/.cursor/mcp.json</code> 或项目 <code>.cursor/mcp.json</code></summary>

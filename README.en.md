@@ -59,12 +59,12 @@ Prepare the base URL of your own Draftender deployment (for example `https://dra
 
 ### 3. Configure your MCP client
 
-| Variable | Required | Description |
-|---|---|---|
-| `DRAFTENDER_MCP_URL` | One of the two | Full access URL; takes precedence |
-| `DRAFTENDER_URL` + `DRAFTENDER_WORKSPACE` + `DRAFTENDER_PRODUCT` + `DRAFTENDER_ACCESS` | One of the two | Compose `<DRAFTENDER_URL>/api/workspaces/<WORKSPACE>/<PRODUCT>/mcp/<ACCESS>` |
-| `DRAFTENDER_TOKEN` | Required for proxy mode | Personal API token sent as `Authorization: Bearer <token>` |
-| `DRAFTENDER_TIMEOUT_MS` | Optional | Per-request timeout, default `120000` ms; poll long-running jobs with `tender_jobs` etc. |
+| Variable | Description |
+|---|---|
+| `DRAFTENDER_MCP_URL` | Full access URL; takes precedence. Use either this or the composed variables below |
+| `DRAFTENDER_URL` + `DRAFTENDER_WORKSPACE` + `DRAFTENDER_PRODUCT` + `DRAFTENDER_ACCESS` | Composed alternative: `<DRAFTENDER_URL>/api/workspaces/<WORKSPACE>/<PRODUCT>/mcp/<ACCESS>` |
+| `DRAFTENDER_TOKEN` | Required for proxy mode: personal API token sent as `Authorization: Bearer <token>` |
+| `DRAFTENDER_TIMEOUT_MS` | Optional: per-request timeout, default `120000` ms; poll long-running jobs with `tender_jobs` etc. |
 
 <details open>
 <summary><b>Cursor</b> · <code>~/.cursor/mcp.json</code> or project <code>.cursor/mcp.json</code></summary>
