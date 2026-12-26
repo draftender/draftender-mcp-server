@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "draftender": {
+      "type": "command",
+      "command": "npx",
+      "args": ["-y", "draftender-mcp-server"],
+      "env": {
+        "DRAFTENDER_MCP_URL": "https://<your-draftender-host>/api/workspaces/<workspace_uuid>/<tender|kb|dam>/mcp/<access_uuid>",
+        "DRAFTENDER_TOKEN": "<your-personal-api-token>"
+      }
+    }
+  }
+}

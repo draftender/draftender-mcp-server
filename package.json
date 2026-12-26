@@ -1,0 +1,52 @@
+{
+  "name": "draftender-mcp-server",
+  "version": "0.1.0",
+  "description": "Draftender MCP Server - Model Context Protocol stdio bridge and capability catalog for Draftender (tender, DAM and knowledge base)",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "draftender-mcp-server": "index.js"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "catalog.json",
+    "README.md",
+    "README.en.md",
+    "TOOLS.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "mcp-config-example.json"
+  ],
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "draftender",
+    "tender",
+    "bid",
+    "dam",
+    "knowledge-base",
+    "ai"
+  ],
+  "author": "Draftender",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaohui-zhangxh/draftender-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xiaohui-zhangxh/draftender-mcp-server/issues"
+  },
+  "homepage": "https://draftender.com/",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.2.0"
+  }
+}
