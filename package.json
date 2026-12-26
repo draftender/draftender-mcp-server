@@ -36,10 +36,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xiaohui-zhangxh/draftender-mcp-server.git"
+    "url": "git+https://github.com/draftender/draftender-mcp-server.git"
   },
   "bugs": {
-    "url": "https://github.com/xiaohui-zhangxh/draftender-mcp-server/issues"
+    "url": "https://github.com/draftender/draftender-mcp-server/issues"
   },
   "homepage": "https://draftender.com/",
   "engines": {

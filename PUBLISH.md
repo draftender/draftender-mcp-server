@@ -2,13 +2,13 @@
 
 本文件记录把 `draftender-mcp-server` 公开发布到 GitHub 与 npm 的步骤。
 
-> **当前状态**：仓库已在本地完成代码、测试与 `npm pack --dry-run` 检查，处于「本地就绪、待发布」状态。**尚未创建公开 GitHub 仓库、尚未 push、尚未 npm publish**；这些对外动作需负责人确认后执行。
+> **当前状态**：公开 GitHub 仓库已创建并推送 `main`：`https://github.com/draftender/draftender-mcp-server`。**npm 尚未发布**；npm 发布需负责人确认后由操作者登录 npm 执行。
 
 ## 包信息
 
 - 包名：`draftender-mcp-server`（无作用域，首次发布即公开）
 - 当前版本：`0.1.0`（同步位置：`package.json`、`CHANGELOG.md`）
-- 仓库拟用：`https://github.com/xiaohui-zhangxh/draftender-mcp-server`
+- 仓库：`https://github.com/draftender/draftender-mcp-server`
 - 官网：`https://draftender.com/`
 - License：MIT
 - Node：`>= 18.0.0`
@@ -46,8 +46,8 @@ npm whoami
 git status
 git log --oneline -5
 
-# 创建公开仓库并添加 remote（不自动 push，先核对 remote）
-gh repo create xiaohui-zhangxh/draftender-mcp-server \
+# 创建公开仓库并添加 remote（在 draftender 组织下）
+gh repo create draftender/draftender-mcp-server \
   --public \
   --description "Draftender MCP Server - stdio MCP bridge and capability catalog for Draftender (Tender, DAM, Knowledge Base)" \
   --source=. \
@@ -60,7 +60,7 @@ git push -u origin main
 给仓库打 topics（便于搜索）：
 
 ```bash
-gh repo edit xiaohui-zhangxh/draftender-mcp-server \
+gh repo edit draftender/draftender-mcp-server \
   --add-topic mcp \
   --add-topic model-context-protocol \
   --add-topic draftender \
@@ -109,12 +109,12 @@ printf '%s\n' \
 - npm 支持在 72 小时内撤回刚发布的版本：`npm unpublish draftender-mcp-server@0.1.0`（会从 registry 移除该版本；谨慎使用，已依赖该版本的客户端会受影响）。
 - GitHub 仓库如需下线，先转私有或删除仓库；发布记录与 CHANGELOG 保留在 Git 历史中。
 
-## 5. 待办清单（本次会话未执行）
+## 5. 发布状态清单
 
-- [ ] 负责人确认对外发布（创建公开仓库 / push / npm publish）
-- [ ] `gh repo create xiaohui-zhangxh/draftender-mcp-server --public ...`
-- [ ] `git push -u origin main`
-- [ ] 打 topics
+- [x] 负责人确认在 `draftender` 组织下创建公开仓库
+- [x] `gh repo create draftender/draftender-mcp-server --public ...`
+- [x] `git push -u origin main`
+- [x] 打 topics
 - [ ] 操作者登录 npm（当前环境未登录，需先 `npm login`）
 - [ ] `npm publish --access public`
 - [ ] 发布后 `npm view` 与 `npx -y draftender-mcp-server` 冒烟验证

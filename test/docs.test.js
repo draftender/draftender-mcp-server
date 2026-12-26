@@ -145,12 +145,12 @@ test('LICENSE, CHANGELOG, mcp-config-example and PUBLISH are complete', () => {
   const publish = readFileSync(path.join(repoRoot, 'PUBLISH.md'), 'utf8');
   for (const needle of [
     'gh repo create',
-    'xiaohui-zhangxh/draftender-mcp-server',
+    'draftender/draftender-mcp-server',
     'git push',
     'npm publish --access public',
     '--add-topic',
     'npm pack --dry-run',
-    '尚未创建公开 GitHub 仓库',
+    'npm 尚未发布',
   ]) {
     assert.ok(publish.includes(needle), `PUBLISH.md missing ${needle}`);
   }
@@ -168,5 +168,5 @@ test('package.json metadata is publish-ready and files whitelist is tight', () =
   assert.ok(pkg.dependencies.zod);
   assert.ok(Array.isArray(pkg.files));
   assert.ok(!pkg.files.some((entry) => entry.includes('test') || entry.includes('PUBLISH') || entry.includes('MANUAL')));
-  assert.equal(pkg.repository.url, 'git+https://github.com/xiaohui-zhangxh/draftender-mcp-server.git');
+  assert.equal(pkg.repository.url, 'git+https://github.com/draftender/draftender-mcp-server.git');
 });
