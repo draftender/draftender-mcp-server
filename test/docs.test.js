@@ -156,6 +156,29 @@ test('LICENSE, CHANGELOG, mcp-config-example and PUBLISH are complete', () => {
   }
 });
 
+test('README visual assets exist, are valid SVG and contain no leaked internals', () => {
+  const assetDir = path.join(repoRoot, 'docs/assets');
+  assert.ok(existsSync(assetDir), 'docs/assets missing');
+  const required = [
+    'hero.svg', 'hero-en.svg', 'how-it-works.svg', 'how-it-works-en.svg',
+    'card-tender.svg', 'card-dam.svg', 'card-kb.svg',
+    'card-tender-en.svg', 'card-dam-en.svg', 'card-kb-en.svg',
+  ];
+  const forbidden = [/system_debug/i, /\/Users\//, /secret-test-token/];
+  for (const file of required) {
+    const text = readFileSync(path.join(assetDir, file), 'utf8');
+    assert.match(text, /^<svg[\s\S]*<\/svg>\s*$/, `${file} is not a complete SVG`);
+    for (const pattern of forbidden) assert.ok(!pattern.test(text), `${file} leaked ${pattern}`);
+  }
+
+  for (const readme of ['README.md', 'README.en.md']) {
+    const text = readFileSync(path.join(repoRoot, readme), 'utf8');
+    for (const match of text.matchAll(/docs\/assets\/[a-z0-9-]+\.svg/g)) {
+      assert.ok(existsSync(path.join(repoRoot, match[0])), `${readme} references missing ${match[0]}`);
+    }
+  }
+});
+
 test('package.json metadata is publish-ready and files whitelist is tight', () => {
   const pkg = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
   assert.equal(pkg.name, 'draftender-mcp-server');
@@ -167,6 +190,7 @@ test('package.json metadata is publish-ready and files whitelist is tight', () =
   assert.ok(pkg.dependencies['@modelcontextprotocol/sdk']);
   assert.ok(pkg.dependencies.zod);
   assert.ok(Array.isArray(pkg.files));
+  assert.ok(pkg.files.includes('docs/assets/'), 'README visual assets must ship in the npm package');
   assert.ok(!pkg.files.some((entry) => entry.includes('test') || entry.includes('PUBLISH') || entry.includes('MANUAL')));
   assert.equal(pkg.repository.url, 'git+https://github.com/draftender/draftender-mcp-server.git');
 });

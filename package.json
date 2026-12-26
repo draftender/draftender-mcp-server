@@ -1,7 +1,7 @@
 {
   "name": "draftender-mcp-server",
   "version": "0.1.0",
-  "description": "Draftender MCP Server - Model Context Protocol stdio bridge and capability catalog for Draftender (tender, DAM and knowledge base)",
+  "description": "Draftender MCP Server — connect AI clients to your privately deployed Draftender (Tender, DAM, Knowledge Base) via stdio + Streamable HTTP; 29-tool capability catalog included",
   "main": "index.js",
   "type": "module",
   "bin": {
@@ -11,6 +11,7 @@
     "index.js",
     "lib/",
     "catalog.json",
+    "docs/assets/",
     "README.md",
     "README.en.md",
     "TOOLS.md",

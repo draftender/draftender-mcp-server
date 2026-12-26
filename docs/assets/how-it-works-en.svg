@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Draftender MCP Server two modes: proxy mode forwards to your deployment, catalog mode serves 29 tools locally">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#111213"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f676d"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="420" rx="20" fill="#f3f4f4"/>
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="19.5" fill="none" stroke="#d9dde2"/>
+
+  <text x="48" y="50" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.2" fill="#5f676d">HOW IT WORKS · TWO MODES</text>
+  <text x="48" y="88" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="27" font-weight="700" fill="#111213">One stdio bridge, two ways to work</text>
+  <text x="48" y="114" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" fill="#5f676d">Proxy transparently when configured; serve a 29-tool catalog when not.</text>
+
+  <!-- AI client -->
+  <rect x="48" y="150" width="222" height="170" rx="14" fill="#ffffff" stroke="#d0d5da"/>
+  <text x="68" y="186" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#111213">AI client</text>
+  <rect x="68" y="200" width="84" height="24" rx="6" fill="#111213"/>
+  <text x="110" y="216" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#ffc400">stdio MCP</text>
+  <text x="68" y="256" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#3d4348">Cursor · Claude Code</text>
+    <text x="68" y="278" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#3d4348">OpenCode · VS Code</text>
+    <text x="68" y="300" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#3d4348">Any stdio MCP client</text>
+
+  <!-- arrows left -->
+  <line x1="276" y1="235" x2="314" y2="235" stroke="#111213" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="295" y="223" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#5f676d">stdio</text>
+
+  <!-- server -->
+  <rect x="326" y="136" width="372" height="198" rx="16" fill="#111213"/>
+  <g transform="translate(346 154) scale(0.6)"><rect width="40" height="40" fill="#ffc400"/><path d="M17 8h6v6h6v5h-6v6.2a2.3 2.3 0 0 0 2.3 2.3H29v5h-4.4A6.6 6.6 0 0 1 18 27.5V19h-5v-5h5z" fill="#111213"/></g>
+  <text x="380" y="171" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#ffffff">draftender-mcp-server</text>
+  <rect x="346" y="194" width="332" height="56" rx="10" fill="#ffc400"/>
+  <text x="362" y="217" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#111213">PROXY MODE</text>
+  <text x="362" y="236" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#111213">Configured → forward initialize / tools/list / tools/call</text>
+  <rect x="346" y="258" width="332" height="56" rx="10" fill="#1c1e20" stroke="#3d4348"/>
+  <text x="362" y="281" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#ffc400">CATALOG MODE</text>
+  <text x="362" y="300" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#cfd4d7">Not configured → 29-tool catalog · tools/call explains setup</text>
+
+  <!-- arrows right -->
+  <line x1="704" y1="222" x2="788" y2="222" stroke="#111213" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="746" y="200" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#5f676d">Streamable HTTP</text>
+  <text x="746" y="214" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#5f676d">+ Bearer</text>
+  <path d="M704 286 H746 V280 H788" fill="none" stroke="#5f676d" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"/>
+
+  <!-- deployment -->
+  <rect x="800" y="150" width="352" height="100" rx="14" fill="#ffffff" stroke="#d0d5da"/>
+  <text x="820" y="182" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16.5" font-weight="700" fill="#111213">Your Draftender deployment</text>
+  <text x="820" y="205" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#3d4348">Tender / DAM / Knowledge Base</text>
+  <circle cx="826" cy="226" r="4" fill="#1d6b45"/>
+  <text x="838" y="230" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1d6b45">Permission-filtered · call logs · private</text>
+
+  <!-- local catalog -->
+  <rect x="800" y="262" width="352" height="72" rx="14" fill="#ffffff" stroke="#9aa0a6" stroke-dasharray="5 4"/>
+  <text x="820" y="290" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#111213">Local capability catalog</text>
+  <text x="820" y="312" font-family="'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5f676d">No data access · no fake success · setup guidance</text>
+
+  <line x1="48" y1="360" x2="1152" y2="360" stroke="#d9dde2"/>
+  <text x="48" y="390" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.8" fill="#5f676d">PRIVATE BY DEFAULT · TOKEN NEVER LOGGED · HUMAN CONFIRMS EVERY WRITE</text>
+  <text x="1152" y="390" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#111213">draftender.com</text>
+</svg>

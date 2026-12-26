@@ -16,7 +16,7 @@ npm install
 npm test
 ```
 
-预期：37 项测试全部通过（config、catalog、catalog mode、proxy mode、docs、stdio 冒烟）。
+预期：38 项测试全部通过（config、catalog、catalog mode、proxy mode、docs、stdio 冒烟）。
 
 ## 2. 检查打包内容
 
@@ -30,6 +30,7 @@ npm pack --dry-run
 - `index.js`
 - `lib/catalog.js`、`lib/config.js`、`lib/remote.js`、`lib/server.js`、`lib/version.js`
 - `catalog.json`
+- `docs/assets/*.svg`（README 视觉图）
 - `README.md`、`README.en.md`、`TOOLS.md`、`LICENSE`、`CHANGELOG.md`、`mcp-config-example.json`
 
 不应包含 `node_modules/`、`test/`、`.git/`、`.env`、`PUBLISH.md`、`MANUAL-TEST.md`、`*.tgz`。

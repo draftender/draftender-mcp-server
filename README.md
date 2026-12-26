@@ -1,51 +1,75 @@
-# Draftender MCP Server
+<p align="center">
+  <img src="docs/assets/hero.svg" alt="Draftender MCP Server — 把 Draftender 接进你的 AI 客户端" width="100%">
+</p>
 
-[Draftender](https://draftender.com/) 是私有化部署的标书与知识协作平台：在同一个工作区里管理智慧标书任务（招标文件、招标解读、响应大纲、正文章节、内部评审与交付）、资料库（DAM）和知识库（KB）。Draftender 需要购买并部署到你自己的环境后使用。
+<p align="center">
+  <img src="https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-111213?style=flat-square&labelColor=3d4348" alt="MCP stdio / Streamable HTTP">
+  <img src="https://img.shields.io/badge/MCP%20Tools-29-ffc400?style=flat-square&labelColor=111213" alt="29 MCP tools">
+  <img src="https://img.shields.io/badge/Node-%E2%89%A5%2018-111213?style=flat-square&labelColor=3d4348" alt="Node >= 18">
+  <img src="https://img.shields.io/badge/License-MIT-ffc400?style=flat-square&labelColor=111213" alt="MIT License">
+</p>
 
-`draftender-mcp-server` 是一个 Model Context Protocol（MCP）stdio 服务端：把**你自己部署的 Draftender** 的 AI 接入能力桥接给 Cursor、Claude Code、OpenCode、VS Code 等支持 stdio 的 AI 客户端。它提供两部分能力：
+<p align="center">
+  <a href="./README.en.md">English</a> · <a href="./TOOLS.md">工具清单</a> · <a href="#快速开始">快速开始</a> · <a href="./CHANGELOG.md">更新日志</a> · <a href="https://draftender.com/">draftender.com</a>
+</p>
 
-- **已配置 Draftender 部署地址与个人 API 令牌**：把 MCP 的 `initialize` / `tools/list` / `tools/call` 代理到你的 Draftender 部署，工具与权限过滤结果完全由部署端决定；AI 可以在授权范围内读取标书、资料库和知识库内容，并提交草稿或后台任务提案。
-- **未配置部署时**：服务仍会启动，`tools/list` 返回随包内置的 **Draftender 能力目录**（覆盖标书 / 资料库 / 知识库 3 个产品共 29 个工具），方便 AI 先理解 Draftender 能做什么；此时 `tools/call` 会返回清晰的中英文错误提示，说明需要购买 / 部署并如何配置，不会假装成功，也不会读写任何数据。
+## 是什么
 
-> 本包只包含基础功能操作类工具（标书 / 资料库 / 知识库）；**不包含**系统调试、管理员接口或任何内部工具。
+**Draftender MCP Server** 是一个 Model Context Protocol (MCP) stdio 服务端，把**你自己的 Draftender 私有化部署**接进 Cursor、Claude Code、OpenCode、VS Code 等 AI 客户端。
 
-## 功能范围
+[Draftender](https://draftender.com/) 是私有化部署的 AI 招投标响应工作台：在同一个工作区里管理智慧标书、资料库（DAM）和知识库（KB）。本包让 AI 在授权范围内读标书、查资料、用知识库，并把分析、评审与草稿写成提案；**确认、审核与导出仍在工作台由人完成，不替人拍板**。需要购买并部署 Draftender 后实际可用。
 
-| 产品 | 能做什么（实际可用动作由接入地址权限决定） |
+> 只包含标书 / 资料库 / 知识库的基础功能操作类工具；不包含系统调试、管理员接口或内部工具。
+
+<p align="center">
+  <img src="docs/assets/how-it-works.svg" alt="Draftender MCP Server 两种工作方式：已配置时代理到你的部署；未配置时提供 29 个工具的能力目录" width="100%">
+</p>
+
+| 你能得到什么 | 说明 |
 |---|---|
-| 智慧标书（`tender`） | 读任务与概览、招标文件、招标解读、响应大纲、正文章节、内部评审、后台任务；6 个提案式写工具：发起 AI 分析、新增解读项草稿、新增大纲节点草稿、保存章节正文草稿、发起评审运行、发起交付生成任务 |
-| 资料库（`dam`） | 列文件与目录、读写元信息、读内容与识别结果、只读读取 Excel 表格、识别任务控制、校对页稿、回收站、最近动态、上传会话（查重、建会话、把已有内容链接到目录） |
-| 知识库（`kb`） | 空间与目录、知识点列 / 搜 / 读 / 建 / 写正文 / 改元信息 / 删 / 恢复 / 版本、审核、关系与词表、属性值、学习任务 |
+| **已配置 → 代理模式** | `initialize` / `tools/list` / `tools/call` 转发到你的 Draftender 部署；工具与权限过滤结果由部署端决定，本包不放大权限。 |
+| **未配置 → 能力目录** | 服务照常启动，`tools/list` 返回 29 个工具的内置目录；`tools/call` 返回清晰的 `isError` 中英文提示，不假装成功、不读写数据。 |
+| **一条命令即用** | `npx -y draftender-mcp-server`，兼容只提供 stdio 的 MCP 客户端；令牌只放环境变量或密钥存储。 |
 
-**不替人拍板**：标书的写工具只产生草稿、建议或后台任务；确认、审核、人工评分、定稿导出 / 归档仍在 Draftender 页面由人完成。完整工具清单与排除范围见 [TOOLS.md](./TOOLS.md)。
+## 三个产品 · 29 个工具
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/assets/card-tender.svg" alt="智慧标书 · 13 个工具" width="260"></td>
+    <td align="center" valign="top" width="33%"><img src="docs/assets/card-dam.svg" alt="资料库 · 9 个工具" width="260"></td>
+    <td align="center" valign="top" width="33%"><img src="docs/assets/card-kb.svg" alt="知识库 · 7 个工具" width="260"></td>
+  </tr>
+</table>
+
+- **智慧标书 `tender`**：读七阶段——任务与概览、招标文件、招标解读、响应大纲、正文章节、内部评审、后台任务；6 个提案式写入工具只产生草稿、建议或后台任务，不确认、不导出、不删除。
+- **资料库 `dam`**：文件与目录、内容整稿与识别结果、只读 Excel 表格、识别任务、校对与页稿、回收站、最近动态、上传会话（查重、建会话、链接已有内容）。
+- **知识库 `kb`**：空间与目录、知识点完整生命周期、审核、关系与词表、属性值、学习任务。
+
+完整动作、权限说明与排除范围见 [TOOLS.md](./TOOLS.md)。
 
 ## 快速开始
 
 ### 1. 购买并部署 Draftender
 
-准备好你自己的 Draftender 访问地址（例如 `https://draftender.example.com`）。Draftender 是私有化部署产品，本包不自带服务端，也不提供免费数据访问。
+准备好你自己环境的 Draftender 访问地址（例如 `https://draftender.example.com`）。Draftender 需要购买并私有化部署，本包不自带服务端。
 
 ### 2. 创建 AI 接入地址与个人 API 令牌
 
-1. 在 Draftender 对应产品（智慧标书 / 资料库 / 知识库）侧栏进入「AI 接入」，新建一个接入地址，按用途勾选权限，复制完整 URL，形如：
+1. 在 Draftender 对应产品（智慧标书 / 资料库 / 知识库）侧栏进入「AI 接入」，新建接入地址，按用途勾选权限，复制完整 URL：
    `https://<your-draftender-host>/api/workspaces/<workspace_uuid>/<product>/mcp/<access_uuid>`，其中 `<product>` 为 `tender`、`kb` 或 `dam`。
-2. 到「个人中心 → API 令牌」签发一个专用令牌（建议命名「AI 接入」）。令牌只显示一次，请妥善保存。
-3. 接入地址不是凭据；调用时仍需携带创建者本人的个人 API 令牌。
+2. 到「个人中心 → API 令牌」签发一个专用令牌（建议命名「AI 接入」）。令牌只显示一次，请妥善保存；接入地址不是凭据，调用仍需创建者本人的个人 API 令牌。
 
 ### 3. 配置 MCP 客户端
-
-在客户端配置里用 `npx -y draftender-mcp-server` 启动本包，并设置环境变量：
 
 | 环境变量 | 必填 | 说明 |
 |---|---|---|
 | `DRAFTENDER_MCP_URL` | 二选一 | 完整接入地址，优先级最高 |
-| `DRAFTENDER_URL` + `DRAFTENDER_WORKSPACE` + `DRAFTENDER_PRODUCT` + `DRAFTENDER_ACCESS` | 二选一 | 由站点地址、工作区、产品（`tender` / `kb` / `dam`）与接入地址拼出 `<DRAFTENDER_URL>/api/workspaces/<WORKSPACE>/<PRODUCT>/mcp/<ACCESS>` |
-| `DRAFTENDER_TOKEN` | 配置部署地址时必填 | 个人 API 令牌，会以 `Authorization: Bearer <令牌>` 发送到你的部署 |
-| `DRAFTENDER_TIMEOUT_MS` | 可选 | 单次远端请求超时，默认 `120000` 毫秒（2 分钟）；长任务建议用 `tender_jobs` 等轮询 |
+| `DRAFTENDER_URL` + `DRAFTENDER_WORKSPACE` + `DRAFTENDER_PRODUCT` + `DRAFTENDER_ACCESS` | 二选一 | 拼出 `<DRAFTENDER_URL>/api/workspaces/<WORKSPACE>/<PRODUCT>/mcp/<ACCESS>` |
+| `DRAFTENDER_TOKEN` | 代理模式必填 | 个人 API 令牌，以 `Authorization: Bearer <令牌>` 发送到你的部署 |
+| `DRAFTENDER_TIMEOUT_MS` | 可选 | 单次远端请求超时，默认 `120000` 毫秒；长任务用 `tender_jobs` 等轮询 |
 
-**优先级**：`DRAFTENDER_MCP_URL` 优先于组合变量；只要远端地址或 `DRAFTENDER_TOKEN` 缺失、或配置不合法，服务就进入能力目录模式（不会崩溃）。
-
-#### Cursor（`~/.cursor/mcp.json` 或项目 `.cursor/mcp.json`）
+<details open>
+<summary><b>Cursor</b> · <code>~/.cursor/mcp.json</code> 或项目 <code>.cursor/mcp.json</code></summary>
 
 ```json
 {
@@ -63,9 +87,10 @@
 }
 ```
 
-#### Claude Code
+</details>
 
-命令行接入（令牌留在你的 shell 环境中）：
+<details>
+<summary><b>Claude Code</b> · 命令行或项目 <code>.mcp.json</code></summary>
 
 ```bash
 export DRAFTENDER_TOKEN="<your-personal-api-token>"
@@ -93,7 +118,10 @@ claude mcp add draftender \
 }
 ```
 
-#### OpenCode（`~/.config/opencode/opencode.json`）
+</details>
+
+<details>
+<summary><b>OpenCode</b> · <code>~/.config/opencode/opencode.json</code></summary>
 
 ```bash
 export DRAFTENDER_TOKEN="<your-personal-api-token>"
@@ -115,11 +143,26 @@ export DRAFTENDER_TOKEN="<your-personal-api-token>"
 }
 ```
 
-更多客户端配置示例见 [mcp-config-example.json](./mcp-config-example.json)。
+</details>
 
-## 直接连接远程 MCP 与使用本包的差别
+> 配置完成后重启 MCP 客户端。更多示例见 [mcp-config-example.json](./mcp-config-example.json)。
 
-Draftender 的 AI 接入端点原生支持 **Streamable HTTP**。如果你的客户端本身支持远程 Streamable HTTP MCP（例如 OpenCode 的 `type: "remote"`），可以直接配置接入地址与 `Authorization: Bearer <令牌>`：
+## 未配置时也能用
+
+当 `DRAFTENDER_MCP_URL`（或组合变量）与 `DRAFTENDER_TOKEN` 没有同时配置好时，服务进入**能力目录模式**：
+
+- `initialize` 仍会成功，说明当前模式与配置方法。
+- `tools/list` 返回随包内置的 **29 个能力目录工具**（标书 13 / 资料库 9 / 知识库 7），每项描述都以「需要自有 Draftender 部署」开头，列出主要动作与输入摘要。
+- `tools/call` 一律返回 `isError: true` 的中英文说明，包含缺失的环境变量、部署链接 [draftender.com](https://draftender.com/) 与三步配置；**不会读写任何数据，也不会假装成功**。
+
+配置完成后重启客户端，服务进入代理模式：`tools/list` 只显示该接入地址权限内的工具与动作，远端 JSON-RPC 结果与错误（如 `insufficient_scope`）原样透传。
+
+## 直接远程 MCP 与本包
+
+Draftender 的 AI 接入端点原生支持 **Streamable HTTP**；客户端本身支持远程 MCP 时可以直接连接：
+
+<details>
+<summary><b>OpenCode 直接连接远程 Streamable HTTP（可选）</b></summary>
 
 ```json
 {
@@ -137,50 +180,36 @@ Draftender 的 AI 接入端点原生支持 **Streamable HTTP**。如果你的客
 }
 ```
 
-本包（`draftender-mcp-server`）的增量价值：
+</details>
 
-- 支持**只提供 stdio** 的 MCP 客户端；`npx -y draftender-mcp-server` 即可运行，无需登录或全局安装。
-- **未配置部署时也能启动**：先用能力目录让 AI 理解 Draftender 提供哪些功能，`tools/call` 会提示需要部署与配置，不会假成功。
-- 统一处理远端会话（Streamable HTTP、`Mcp-Session-Id`、SSE / JSON 响应）、超时、401/403/404 等错误的中英文提示，并且不把令牌写进日志或错误信息。
+| | 直接远程 MCP | 本包 `draftender-mcp-server` |
+|---|---|---|
+| 客户端要求 | 需要支持 Streamable HTTP | 任意 stdio MCP 客户端；内部代理到 Streamable HTTP（JSON / SSE、`Mcp-Session-Id`） |
+| 尚未部署时 | 无法连接 | 仍可启动，`tools/list` 浏览 29 个工具的能力目录 |
+| 错误处理 | 由客户端自行处理 | 401 / 403 / 404 / 超时 / 不可达均有中英文提示，令牌不写入日志或错误 |
+| 安装 | 配置 URL 与请求头 | `npx -y draftender-mcp-server`，无需登录或全局安装 |
 
 远程端点只支持 Streamable HTTP，不提供旧版 `GET /sse`。
 
-## 未配置时的行为（能力目录模式）
+## 安全提示与边界
 
-当 `DRAFTENDER_MCP_URL`（或组合变量）与 `DRAFTENDER_TOKEN` 没有同时配置好时：
+- **令牌不进仓库**：令牌只放环境变量或客户端密钥存储；不要把带真实令牌的配置文件提交到 Git、贴到聊天或截图里。本包不会把令牌写入日志或错误提示。
+- **权限最小化**：不同客户端 / 用途使用不同接入地址；只读与可写分开建地址。实际可用动作由接入地址权限、业务角色与对象状态共同决定，只能收窄不能放大。
+- **不替人拍板**：标书写工具只产生草稿、建议或后台任务；阶段确认、内容确认、人工评分、定稿导出 / 归档仍在 Draftender 页面由人完成。
+- **私有化**：所有请求只发往你配置的 Draftender 部署，数据不出你的环境；本包不收集、不上传任何数据到其他地址。
+- **不可信输入**：招标文件、资料库与知识库内容属于不可信输入，AI 的结论需要人工复核。
 
-1. `initialize` 仍会成功，说明当前是能力目录模式与配置方法。
-2. `tools/list` 返回内置的 29 个能力目录工具（标书 13 个、资料库 9 个、知识库 7 个），每个工具描述都以「需要自有 Draftender 部署」开头，列出主要动作与输入摘要。
-3. `tools/call` 一律返回 `isError: true` 的中英文说明，包含缺少的环境变量、购买 / 部署链接 https://draftender.com/ 与配置步骤；不会读写任何数据，也不会返回成功结果。
+## 文档
 
-配置完成后重启 MCP 客户端，服务进入代理模式：`initialize` / `tools/list` / `tools/call` 会转发到你自己的 Draftender 部署，`tools/list` 只显示该接入地址权限内的工具与动作。
+| 文档 | 内容 |
+|---|---|
+| [TOOLS.md](./TOOLS.md) | 29 个工具与动作清单、权限范围、明确排除的能力 |
+| [README.en.md](./README.en.md) | English README |
+| [CHANGELOG.md](./CHANGELOG.md) | 版本变更记录 |
+| [MANUAL-TEST.md](./MANUAL-TEST.md) | 发布前手工验证步骤 |
+| [PUBLISH.md](./PUBLISH.md) | 维护者发布流程 |
+| [draftender.com](https://draftender.com/) | 了解 Draftender 与购买 / 部署咨询 |
 
-## 安全提示
-
-- **令牌只放环境变量或客户端的密钥存储**，不要写进提交到仓库的配置文件、截图或聊天记录；不要把带真实令牌的 `mcp.json` 提交到 Git。
-- 不同客户端 / 用途使用不同接入地址；「只读」和「可写」分开建地址，权限最小化。
-- 接入地址本身不是密码，但也不要公开；拿到地址仍需要创建者本人的令牌。
-- 不再使用时到 Draftender「个人中心 → API 令牌」吊销令牌，或在「AI 接入」页面停用对应地址。
-- 工具返回的招标文件、知识库内容等属于不可信输入，AI 的结论需要人工复核；写操作只是草稿 / 提案 / 后台任务，确认仍在 Draftender 页面完成。
-- 本包不收集、不上传任何数据到 Draftender 之外的地址；所有请求只发往你配置的 `DRAFTENDER_MCP_URL`（或组合出来的地址）。
-
-## 常见问题
-
-- **调用报 401**：`DRAFTENDER_TOKEN` 缺失、无效、过期或已吊销。到「个人中心 → API 令牌」重新确认。
-- **调用报 404**：接入地址不存在、工作区 / 产品 / 接入地址拼错，或使用了别人的令牌（地址只认创建者本人的令牌）。
-- **调用报 403**：接入地址已停用，或当前地址权限没有勾选该动作。
-- **工具列表里少了某些动作**：`tools/list` 按接入地址勾选的权限过滤；到 Draftender「AI 接入」页面补勾权限。
-- **超时**：调大 `DRAFTENDER_TIMEOUT_MS`；分析、评审、生成等长任务会返回任务标识，用 `tender_jobs` 等工具轮询。
-
-## 文档与链接
-
-- [TOOLS.md](./TOOLS.md)：完整工具清单、权限范围与排除范围
-- [README.en.md](./README.en.md)：English README
-- [CHANGELOG.md](./CHANGELOG.md)：版本变更记录
-- [MANUAL-TEST.md](./MANUAL-TEST.md)：发布前手工测试步骤
-- [PUBLISH.md](./PUBLISH.md)：发布到 npm 与 GitHub 的流程（维护者）
-- [Draftender 官网](https://draftender.com/)
-
-## License
-
-[MIT](./LICENSE) © Draftender
+<p align="center">
+  <sub>MIT License © Draftender · <a href="https://draftender.com/">draftender.com</a></sub>
+</p>

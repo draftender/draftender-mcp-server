@@ -1,51 +1,75 @@
-# Draftender MCP Server
+<p align="center">
+  <img src="docs/assets/hero-en.svg" alt="Draftender MCP Server — bring your AI client into your own Draftender" width="100%">
+</p>
 
-[Draftender](https://draftender.com/) is a privately deployable tender and knowledge collaboration platform. In one workspace it brings together Tender tasks (tender documents, requirement analysis, response outline, sections, internal review and delivery), the Digital Asset Management library (DAM) and the Knowledge Base (KB). Draftender is licensed software: you need to purchase and deploy it in your own environment.
+<p align="center">
+  <img src="https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-111213?style=flat-square&labelColor=3d4348" alt="MCP stdio / Streamable HTTP">
+  <img src="https://img.shields.io/badge/MCP%20Tools-29-ffc400?style=flat-square&labelColor=111213" alt="29 MCP tools">
+  <img src="https://img.shields.io/badge/Node-%E2%89%A5%2018-111213?style=flat-square&labelColor=3d4348" alt="Node >= 18">
+  <img src="https://img.shields.io/badge/License-MIT-ffc400?style=flat-square&labelColor=111213" alt="MIT License">
+</p>
 
-`draftender-mcp-server` is a Model Context Protocol (MCP) stdio server that bridges **your own Draftender deployment** to AI clients such as Cursor, Claude Code, OpenCode and VS Code:
+<p align="center">
+  <a href="./README.md">中文</a> · <a href="./TOOLS.md">Tool reference</a> · <a href="#quick-start">Quick start</a> · <a href="./CHANGELOG.md">Changelog</a> · <a href="https://draftender.com/">draftender.com</a>
+</p>
 
-- **With a deployment URL and personal API token configured**: it proxies MCP `initialize` / `tools/list` / `tools/call` to your Draftender deployment. Tools, results and permission filtering are controlled by your deployment. The AI can read tender, DAM and knowledge base data within the granted scope and submit draft or background-task proposals.
-- **Without a deployment configured**: the server still starts. `tools/list` serves a bundled **Draftender capability catalog** (29 tools across Tender, DAM and Knowledge Base) so an AI can understand what Draftender offers. `tools/call` returns a clear bilingual error explaining that Draftender must be purchased/deployed and how to configure it. It never pretends to succeed and never reads or writes data.
+## What is this?
 
-> This package only covers basic product operations (Tender, DAM, Knowledge Base). It does **not** include system-debug, admin or internal tools.
+**Draftender MCP Server** is a Model Context Protocol (MCP) stdio server that bridges **your own privately deployed Draftender** to AI clients such as Cursor, Claude Code, OpenCode and VS Code.
 
-## Capabilities
+[Draftender](https://draftender.com/) is a privately deployable AI tender-response workspace: it brings Tender, Digital Asset Management (DAM) and Knowledge Base (KB) together in one workspace. This package lets an AI read and work with your tender, DAM and KB data within the granted scope, and create analysis, review and draft proposals. **Confirmation, review and export always stay with a person in the Draftender UI.**
 
-| Product | What it covers (actions actually exposed depend on the access URL permissions) |
+> This package only covers basic product operations for Tender, DAM and Knowledge Base. It does **not** include system debugging, admin interfaces or internal tools. A purchased and deployed Draftender is required to actually use it.
+
+<p align="center">
+  <img src="docs/assets/how-it-works-en.svg" alt="Two modes: proxy to your Draftender deployment when configured; 29-tool capability catalog when not" width="100%">
+</p>
+
+| What you get | Details |
 |---|---|
-| Tender (`tender`) | Read tasks and overviews, tender documents, requirement analysis, response outline, sections, internal review, background jobs; 6 proposal-style write tools: start AI analysis, create requirement draft, create outline node draft, save section body draft, start review run, start delivery generation |
-| DAM (`dam`) | Files and folders, metadata updates, content and OCR/recognition results, read-only Excel sheet inspection, recognition job control, proofreading, recycle bin, recent activity, upload sessions (duplicate check, create session, link existing content) |
-| Knowledge Base (`kb`) | Spaces and folders, topics (list/search/read/create/write body/update metadata/delete/restore/revisions), audits, relations and vocabulary, attributes, learning jobs |
+| **Configured → proxy mode** | `initialize` / `tools/list` / `tools/call` are forwarded to your Draftender deployment. Tools and permissions are filtered by the deployment; this package never widens access. |
+| **Unconfigured → catalog mode** | The server still starts. `tools/list` serves the bundled 29-tool capability catalog; `tools/call` returns a clear bilingual `isError` response — no fake success, no data access. |
+| **One command** | `npx -y draftender-mcp-server`, compatible with stdio-only MCP clients. Keep the token in environment variables or your secret store. |
 
-**Humans stay in control**: Tender write tools only create drafts, proposals or background jobs. Confirmation, approval, manual scoring, final export and archiving are always done by a person in the Draftender UI. See [TOOLS.md](./TOOLS.md) for the full tool list and exclusions.
+## Three products · 29 tools
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/assets/card-tender-en.svg" alt="Tender · 13 tools" width="260"></td>
+    <td align="center" valign="top" width="33%"><img src="docs/assets/card-dam-en.svg" alt="DAM · 9 tools" width="260"></td>
+    <td align="center" valign="top" width="33%"><img src="docs/assets/card-kb-en.svg" alt="Knowledge Base · 7 tools" width="260"></td>
+  </tr>
+</table>
+
+- **Tender `tender`**: read all seven stages — tasks and overviews, tender documents, requirement analysis, response outline, sections, internal review, background jobs. Six proposal-style write tools only create drafts, proposals or background jobs; no confirm, export or delete.
+- **DAM `dam`**: files and folders, content and recognition results, read-only Excel sheets, recognition jobs, proofreading and pages, recycle bin, recent activity, upload sessions (duplicate check, session creation, link existing content).
+- **Knowledge Base `kb`**: spaces and folders, full topic lifecycle, audits, relations and vocabulary, attributes, learning jobs.
+
+See [TOOLS.md](./TOOLS.md) for every action, permission detail and explicit exclusions.
 
 ## Quick start
 
 ### 1. Buy and deploy Draftender
 
-Prepare the base URL of your own Draftender deployment (for example `https://draftender.example.com`). Draftender is a privately deployed product; this package does not include a server and does not provide free data access.
+Prepare the base URL of your own Draftender deployment (for example `https://draftender.example.com`). Draftender is licensed and privately deployed; this package does not include a server.
 
 ### 2. Create an AI access URL and a personal API token
 
-1. In Draftender, open **AI Access** (「AI 接入」) in the Tender, DAM or KB product, create an access URL with the permissions you need, and copy the full URL:
-   `https://<your-draftender-host>/api/workspaces/<workspace_uuid>/<product>/mcp/<access_uuid>` where `<product>` is `tender`, `kb` or `dam`.
-2. Go to **Personal Center → API Tokens** and issue a dedicated token (e.g. named "AI Access"). The token is shown only once — keep it safe.
-3. The access URL is not a credential. Calls must also carry the personal API token of the user who created the URL.
+1. In Draftender, open **AI Access** (「AI 接入」) in Tender, DAM or KB, create an access URL with the permissions you need, and copy the full URL:
+   `https://<your-draftender-host>/api/workspaces/<workspace_uuid>/<product>/mcp/<access_uuid>`, where `<product>` is `tender`, `kb` or `dam`.
+2. Go to **Personal Center → API Tokens** and issue a dedicated token (for example named "AI Access"). The token is shown only once — keep it safe. The access URL is not a credential; calls must also carry the creator's personal API token.
 
 ### 3. Configure your MCP client
-
-Configure the client to launch `npx -y draftender-mcp-server` with these environment variables:
 
 | Variable | Required | Description |
 |---|---|---|
 | `DRAFTENDER_MCP_URL` | One of the two | Full access URL; takes precedence |
-| `DRAFTENDER_URL` + `DRAFTENDER_WORKSPACE` + `DRAFTENDER_PRODUCT` + `DRAFTENDER_ACCESS` | One of the two | Compose `<DRAFTENDER_URL>/api/workspaces/<WORKSPACE>/<PRODUCT>/mcp/<ACCESS>`; product is `tender`, `kb` or `dam` |
-| `DRAFTENDER_TOKEN` | Required for proxy mode | Personal API token sent as `Authorization: Bearer <token>` to your deployment |
-| `DRAFTENDER_TIMEOUT_MS` | Optional | Per-request timeout in milliseconds, default `120000` (2 minutes) |
+| `DRAFTENDER_URL` + `DRAFTENDER_WORKSPACE` + `DRAFTENDER_PRODUCT` + `DRAFTENDER_ACCESS` | One of the two | Compose `<DRAFTENDER_URL>/api/workspaces/<WORKSPACE>/<PRODUCT>/mcp/<ACCESS>` |
+| `DRAFTENDER_TOKEN` | Required for proxy mode | Personal API token sent as `Authorization: Bearer <token>` |
+| `DRAFTENDER_TIMEOUT_MS` | Optional | Per-request timeout, default `120000` ms; poll long-running jobs with `tender_jobs` etc. |
 
-**Precedence**: `DRAFTENDER_MCP_URL` wins over the composed variables. If the remote URL or `DRAFTENDER_TOKEN` is missing or invalid, the server stays in catalog mode instead of crashing.
-
-#### Cursor (`~/.cursor/mcp.json` or project `.cursor/mcp.json`)
+<details open>
+<summary><b>Cursor</b> · <code>~/.cursor/mcp.json</code> or project <code>.cursor/mcp.json</code></summary>
 
 ```json
 {
@@ -63,7 +87,10 @@ Configure the client to launch `npx -y draftender-mcp-server` with these environ
 }
 ```
 
-#### Claude Code
+</details>
+
+<details>
+<summary><b>Claude Code</b> · CLI or project <code>.mcp.json</code></summary>
 
 ```bash
 export DRAFTENDER_TOKEN="<your-personal-api-token>"
@@ -73,7 +100,7 @@ claude mcp add draftender \
   -- npx -y draftender-mcp-server
 ```
 
-Or a project `.mcp.json` that keeps the token in the environment:
+Project `.mcp.json` (token stays in the environment):
 
 ```json
 {
@@ -91,7 +118,10 @@ Or a project `.mcp.json` that keeps the token in the environment:
 }
 ```
 
-#### OpenCode (`~/.config/opencode/opencode.json`)
+</details>
+
+<details>
+<summary><b>OpenCode</b> · <code>~/.config/opencode/opencode.json</code></summary>
 
 ```bash
 export DRAFTENDER_TOKEN="<your-personal-api-token>"
@@ -113,11 +143,26 @@ export DRAFTENDER_TOKEN="<your-personal-api-token>"
 }
 ```
 
-More examples are in [mcp-config-example.json](./mcp-config-example.json).
+</details>
+
+> Restart your MCP client after saving the configuration. More examples are in [mcp-config-example.json](./mcp-config-example.json).
+
+## Works without a deployment too
+
+When both a remote URL (`DRAFTENDER_MCP_URL` or the composed variables) and `DRAFTENDER_TOKEN` are not configured, the server enters **catalog mode**:
+
+- `initialize` still succeeds and explains the current mode and setup.
+- `tools/list` returns the bundled **29-tool capability catalog** (13 Tender, 9 DAM, 7 KB). Every description starts with a "requires a Draftender deployment" note and lists main actions and input summary.
+- `tools/call` always returns `isError: true` with bilingual instructions, including missing environment variables, the [draftender.com](https://draftender.com/) link and three setup steps. **No data is read or written and success is never faked.**
+
+After configuring a deployment and restarting the client, the server enters proxy mode: `tools/list` shows only the tools and actions allowed by that access URL, and remote JSON-RPC results and errors (such as `insufficient_scope`) pass through unchanged.
 
 ## Direct remote MCP vs. this package
 
-Draftender's AI Access endpoint natively speaks **Streamable HTTP**. If your client supports remote Streamable HTTP MCP (for example OpenCode `type: "remote"`), you can connect directly:
+Draftender's AI Access endpoint natively speaks **Streamable HTTP**. Clients that support remote MCP can connect directly:
+
+<details>
+<summary><b>OpenCode direct remote Streamable HTTP (optional)</b></summary>
 
 ```json
 {
@@ -135,50 +180,36 @@ Draftender's AI Access endpoint natively speaks **Streamable HTTP**. If your cli
 }
 ```
 
-Why use this package instead:
+</details>
 
-- Works with **stdio-only MCP clients**; `npx -y draftender-mcp-server` needs no login or global install.
-- **Starts even before a deployment is configured**: the capability catalog lets the AI understand Draftender, while `tools/call` clearly reports what is missing instead of faking success.
-- Handles remote sessions (Streamable HTTP, `Mcp-Session-Id`, SSE/JSON responses), timeouts and 401/403/404 guidance in Chinese and English, without logging the token.
+| | Direct remote MCP | This package `draftender-mcp-server` |
+|---|---|---|
+| Client support | Requires Streamable HTTP support | Any stdio MCP client; bridges internally to Streamable HTTP (JSON / SSE, `Mcp-Session-Id`) |
+| Before deployment | Cannot connect | Still starts; `tools/list` serves the 29-tool capability catalog |
+| Error guidance | Handled by the client | Bilingual 401 / 403 / 404 / timeout / unreachable guidance; token never logged or echoed |
+| Install | Configure URL and headers | `npx -y draftender-mcp-server`, no login or global install |
 
-The remote endpoint supports Streamable HTTP only; legacy `GET /sse` is not provided.
-
-## Behavior without configuration (catalog mode)
-
-When both a remote URL (`DRAFTENDER_MCP_URL` or the composed variables) and `DRAFTENDER_TOKEN` are not configured:
-
-1. `initialize` succeeds and explains catalog mode and how to configure a deployment.
-2. `tools/list` returns the bundled 29 capability-catalog tools (13 Tender, 9 DAM, 7 KB). Every description starts with a "requires a Draftender deployment" note and lists its main actions and input summary.
-3. `tools/call` always returns `isError: true` with bilingual instructions, including the missing environment variables, the purchase/deployment link https://draftender.com/ and setup steps. It never pretends to succeed and never touches data.
-
-After configuring, restart your MCP client. The server enters proxy mode: `initialize` / `tools/list` / `tools/call` are forwarded to your Draftender deployment, and `tools/list` shows only the tools and actions allowed by that access URL.
+The remote endpoint supports Streamable HTTP only; legacy `GET /sse` is not available.
 
 ## Security notes
 
-- **Keep the token in environment variables or your client's secret store**. Do not commit configs containing real tokens, paste them into screenshots or chat, or write them into the repository.
-- Use separate access URLs per client/purpose; keep read-only and writable access separate and grant least privilege.
-- The access URL is not a password, but do not publish it; calls still require the creator's token.
-- Revoke tokens in Draftender **Personal Center → API Tokens**, or disable an access URL on the AI Access page when no longer needed.
-- Tender documents and knowledge base content are untrusted input; human review is required. Write operations only produce drafts, proposals or background jobs; confirmation happens in the Draftender UI.
-- This package collects nothing and sends data only to the configured Draftender endpoint.
+- **Keep tokens out of repositories**: store them in environment variables or your client's secret store. Never commit configs with real tokens, paste them into screenshots or chat. This package never writes tokens to logs or error messages.
+- **Least privilege**: use separate access URLs per client or purpose; keep read-only and writable access separate. Available actions are the intersection of access URL permissions, user roles and object state — they can only narrow, never widen.
+- **Humans stay in control**: Tender write tools only create drafts, proposals or background jobs. Confirmation, review, manual scoring, final export and archiving happen in the Draftender UI.
+- **Private by default**: requests go only to your configured Draftender deployment; this package collects and uploads nothing elsewhere.
+- **Untrusted input**: tender documents, DAM content and KB content are untrusted input; AI output requires human review.
 
-## Troubleshooting
+## Docs
 
-- **401**: `DRAFTENDER_TOKEN` is missing, invalid, expired or revoked.
-- **404**: the access URL does not exist, workspace/product/access is wrong, or the token belongs to another user (an access URL only accepts its creator's token).
-- **403**: the access URL is disabled, or its permissions do not include the requested action.
-- **Missing actions in `tools/list`**: actions are filtered by the access URL permissions; enable the permission in Draftender's AI Access page.
-- **Timeout**: increase `DRAFTENDER_TIMEOUT_MS`; long-running analysis, review and generation return job identifiers that can be polled.
+| Document | Contents |
+|---|---|
+| [TOOLS.md](./TOOLS.md) | Full tool/action inventory, permissions and exclusions (Chinese) |
+| [README.md](./README.md) | 中文说明 |
+| [CHANGELOG.md](./CHANGELOG.md) | Release notes |
+| [MANUAL-TEST.md](./MANUAL-TEST.md) | Manual verification steps |
+| [PUBLISH.md](./PUBLISH.md) | Maintainer publishing guide |
+| [draftender.com](https://draftender.com/) | Learn about Draftender and purchase/deployment contact |
 
-## Docs and links
-
-- [TOOLS.md](./TOOLS.md): full tool list, permissions and exclusions (Chinese)
-- [README.md](./README.md): 中文说明
-- [CHANGELOG.md](./CHANGELOG.md)
-- [MANUAL-TEST.md](./MANUAL-TEST.md)
-- [PUBLISH.md](./PUBLISH.md)
-- [Draftender website](https://draftender.com/)
-
-## License
-
-[MIT](./LICENSE) © Draftender
+<p align="center">
+  <sub>MIT License © Draftender · <a href="https://draftender.com/">draftender.com</a></sub>
+</p>
