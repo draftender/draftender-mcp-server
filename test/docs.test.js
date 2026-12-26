@@ -150,7 +150,8 @@ test('LICENSE, CHANGELOG, mcp-config-example and PUBLISH are complete', () => {
     'npm publish --access public',
     '--add-topic',
     'npm pack --dry-run',
-    'npm 尚未发布',
+    'draftender-mcp-server@0.1.0',
+    '已发布',
   ]) {
     assert.ok(publish.includes(needle), `PUBLISH.md missing ${needle}`);
   }

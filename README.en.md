@@ -3,10 +3,11 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/draftender-mcp-server"><img src="https://img.shields.io/npm/v/draftender-mcp-server?style=flat-square&label=npm&labelColor=111213&color=ffc400" alt="npm version"></a>
   <img src="https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-111213?style=flat-square&labelColor=3d4348" alt="MCP stdio / Streamable HTTP">
-  <img src="https://img.shields.io/badge/MCP%20Tools-29-ffc400?style=flat-square&labelColor=111213" alt="29 MCP tools">
+  <a href="./TOOLS.md"><img src="https://img.shields.io/badge/MCP%20Tools-29-ffc400?style=flat-square&labelColor=111213" alt="29 MCP tools"></a>
   <img src="https://img.shields.io/badge/Node-%E2%89%A5%2018-111213?style=flat-square&labelColor=3d4348" alt="Node >= 18">
-  <img src="https://img.shields.io/badge/License-MIT-ffc400?style=flat-square&labelColor=111213" alt="MIT License">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-ffc400?style=flat-square&labelColor=111213" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -204,6 +205,7 @@ The remote endpoint supports Streamable HTTP only; legacy `GET /sse` is not avai
 | [CHANGELOG.md](./CHANGELOG.md) | Release notes |
 | [MANUAL-TEST.md](./MANUAL-TEST.md) | Manual verification steps |
 | [PUBLISH.md](./PUBLISH.md) | Maintainer publishing guide |
+| [npm](https://www.npmjs.com/package/draftender-mcp-server) | npm package page (`draftender-mcp-server`) |
 | [draftender.com](https://draftender.com/) | Learn about Draftender and purchase/deployment contact |
 
 <p align="center">

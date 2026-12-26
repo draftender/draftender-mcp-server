@@ -2,7 +2,7 @@
 
 本文件记录把 `draftender-mcp-server` 公开发布到 GitHub 与 npm 的步骤。
 
-> **当前状态**：公开 GitHub 仓库已创建并推送 `main`：`https://github.com/draftender/draftender-mcp-server`。**npm 尚未发布**；npm 发布需负责人确认后由操作者登录 npm 执行。
+> **当前状态**：公开 GitHub 仓库已创建并推送 `main`：`https://github.com/draftender/draftender-mcp-server`；npm `draftender-mcp-server@0.1.0` 已发布，`latest` 指向 `0.1.0`（新包首次发布期间 npm 自动生成的 `0.0.0-stage` 是占位版本，不是正式版本，不要手动发布或删除）。发布后验证已通过：`npm view draftender-mcp-server version` 返回 `0.1.0`，干净缓存 `npx -y draftender-mcp-server@0.1.0` 冒烟返回 29 个目录工具。
 
 ## 包信息
 
@@ -115,7 +115,7 @@ printf '%s\n' \
 - [x] `gh repo create draftender/draftender-mcp-server --public ...`
 - [x] `git push -u origin main`
 - [x] 打 topics
-- [ ] 操作者登录 npm（当前环境未登录，需先 `npm login`）
-- [ ] `npm publish --access public`
-- [ ] 发布后 `npm view` 与 `npx -y draftender-mcp-server` 冒烟验证
+- [x] 操作者登录 npm（已完成 `npm whoami` → `xiaohui-zhangxh`）
+- [x] `npm publish --access public`（发布 `0.1.0`，web 2FA 确认完成）
+- [x] 发布后验证：`npm view draftender-mcp-server version` 返回 `0.1.0`；干净缓存 `npx -y draftender-mcp-server@0.1.0` 冒烟返回 29 个目录工具
 - [ ] 在 Draftender 官网 / 文档补充 MCP 介绍与链接（另行确认）

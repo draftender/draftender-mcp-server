@@ -3,10 +3,11 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/draftender-mcp-server"><img src="https://img.shields.io/npm/v/draftender-mcp-server?style=flat-square&label=npm&labelColor=111213&color=ffc400" alt="npm version"></a>
   <img src="https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-111213?style=flat-square&labelColor=3d4348" alt="MCP stdio / Streamable HTTP">
-  <img src="https://img.shields.io/badge/MCP%20Tools-29-ffc400?style=flat-square&labelColor=111213" alt="29 MCP tools">
+  <a href="./TOOLS.md"><img src="https://img.shields.io/badge/MCP%20Tools-29-ffc400?style=flat-square&labelColor=111213" alt="29 MCP tools"></a>
   <img src="https://img.shields.io/badge/Node-%E2%89%A5%2018-111213?style=flat-square&labelColor=3d4348" alt="Node >= 18">
-  <img src="https://img.shields.io/badge/License-MIT-ffc400?style=flat-square&labelColor=111213" alt="MIT License">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-ffc400?style=flat-square&labelColor=111213" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -204,6 +205,7 @@ Draftender 的 AI 接入端点原生支持 **Streamable HTTP**；客户端本身
 | [CHANGELOG.md](./CHANGELOG.md) | 版本变更记录 |
 | [MANUAL-TEST.md](./MANUAL-TEST.md) | 发布前手工验证步骤 |
 | [PUBLISH.md](./PUBLISH.md) | 维护者发布流程 |
+| [npm](https://www.npmjs.com/package/draftender-mcp-server) | npm 包页面（`draftender-mcp-server`） |
 | [draftender.com](https://draftender.com/) | 了解 Draftender 与购买 / 部署咨询 |
 
 <p align="center">
